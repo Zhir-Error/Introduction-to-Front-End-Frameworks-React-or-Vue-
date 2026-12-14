@@ -317,13 +317,15 @@ Clearing this key from the browser's developer tools resets the saved tasks to t
 
 ## 8. Automated build check
 
-A GitHub Actions workflow is included at `.github/workflows/build.yml`. It runs when code is pushed to `main` or when a pull request targets `main`.
+A GitHub Actions workflow is included at `.github/workflows/build.yml`. It runs when code is pushed to `main`.
 
 The workflow:
-1. Checks out the repository.
+1. Downloads the source archive through GitHub's repository archive API.
 2. Sets up Node.js 24.
 3. Installs npm dependencies.
 4. Runs the Vite production build.
+
+The archive download is used instead of Git checkout because this repository's Git transport reports a SHA-256 object format that the standard Actions checkout client currently cannot read. This workaround lets the workflow test the application source without depending on that Git transport.
 
 The workflow provides an automated build check. It is not a replacement for manually testing the app in a browser.
 
