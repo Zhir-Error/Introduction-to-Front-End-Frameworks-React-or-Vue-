@@ -16,7 +16,6 @@ export default function Topbar({ dateLabel, searchValue, onSearchChange }) {
             onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search tasks"
           />
-          <kbd>⌘ K</kbd>
         </label>
         <span className="today-label">{dateLabel}</span>
       </div>
