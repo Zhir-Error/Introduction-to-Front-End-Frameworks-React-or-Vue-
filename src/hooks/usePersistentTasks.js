@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { initialTasks } from "../data/initialTasks.js";
 
 const STORAGE_KEY = "daymark.tasks.v1";
+const validCategories = new Set(["Work", "Personal", "Learning"]);
+const validPriorities = new Set(["Low", "Medium", "High"]);
 
 function readTasks() {
   try {
@@ -20,7 +22,13 @@ function readTasks() {
           task &&
           typeof task.id === "string" &&
           typeof task.title === "string" &&
-          typeof task.completed === "boolean",
+          task.title.trim().length > 0 &&
+          typeof task.completed === "boolean" &&
+          validCategories.has(task.category) &&
+          validPriorities.has(task.priority) &&
+          typeof task.dueLabel === "string" &&
+          typeof task.createdAt === "string" &&
+          !Number.isNaN(Date.parse(task.createdAt)),
       )
     ) {
       return initialTasks;
